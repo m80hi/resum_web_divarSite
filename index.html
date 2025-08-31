@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>salam man barghashtam</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+</head>
+
+<body id="my-body">
+  <header>
+
+    <div>
+      <img src="src/images/divar.svg" width="50px">
+    </div>
+
+    <div>
+      <i class="fa fa-map-marker"></i>
+      <span>تهران</span>
+    </div>
+
+    <input id="btn" onclick="newAdsItem()" class="btn btn-red float-left" type="button" value="ثبت آگهی">
+  </header>
+
+  <aside>
+    <nav>
+
+      <ul>
+        <li>
+          <i class="fa fa-home"></i>
+          <span>املاک</span>
+        </li>
+        <div class="nav-item">
+          
+            <li>
+              <a  onclick="changeFilter(this,'adsType','buy')">
+              <span >فروش مسکونی</span>
+            </a>
+              <br>
+              <a onclick="changeFilter(this,'adsType','rent')">
+              <span>رهن و اجاره</span>
+            </a>
+            </li>
+          
+
+        </div>
+        <li>
+          <i class="fa fa-key"></i>
+          <span>نوع آپارتمان</span>
+        </li>
+        <div class="nav-item">
+          
+            <li>
+              <a onclick="changeFilter(this,'houseType','apartment')">
+              <span>آپارتمان</span>
+            </a>
+              <br>
+              <a onclick="changeFilter(this,'houseType','house')">
+              <span>خانه و ویلا</span>
+            </a>
+            </li>
+          
+        </div>
+
+      </ul>
+      <hr>
+      <div class="search-item">
+        <span>تعین محل</span>
+        <br>
+        <select  onchange="changeFilter(this,'location','')" name="location" class="locations">
+          <option value="0">انتخاب کنید</option>
+          
+        </select>
+      </div>
+      <hr>
+      <div class="search-item">
+        <span>قیمت</span>
+        <br>
+        <input type="number" placeholder="حداقل" onkeyup="changeFilter(this,'minPrice','')">
+        <input type="number" placeholder="حداکثر" onkeyup="changeFilter(this,'maxPrice','')">
+      </div>
+      <hr>
+      <div class="search-item">
+        <span>متراژ</span>
+        <br>
+        <input type="number" placeholder="از"  onkeyup="changeFilter(this,'minArea','')">
+        <input type="number" placeholder="تا"  onkeyup="changeFilter(this,'maxArea','')">
+      </div>
+      <input onclick="search()" class="btn btn-red w-100" type="button" value="جست و جو">
+    </nav>
+  </aside>
+
+  <main id="main-holder">
+   
+
+
+
+    <!-- <a href="">
+      <div class="ads-item">
+
+        <div class="ads-item-info">
+          <h3>60متر نوساز یک خواب</h3>
+          <br><br>
+          <span>21000000000</span>
+          <br>
+          <span>آژانس املاک در جنت آباد جنوبی</span>
+        </div>
+
+        <div class="ads-item-image">
+          <img src="src/images/2.webp">
+        </div>
+
+      </div>
+    </a>
+
+    <a href="">
+      <div class="ads-item">
+
+        <div class="ads-item-info">
+          <h3>60متر نوساز یک خواب</h3>
+          <br><br>
+          <span>21000000000</span>
+          <br>
+          <span>آژانس املاک در جنت آباد جنوبی</span>
+        </div>
+
+        <div class="ads-item-image">
+          <img src="src/images/3.webp">
+        </div>
+
+      </div>
+    </a>
+
+    <a href="">
+      <div class="ads-item">
+
+        <div class="ads-item-info">
+          <h3>60متر نوساز یک خواب</h3>
+          <br><br>
+          <span>21000000000</span>
+          <br>
+          <span>آژانس املاک در جنت آباد جنوبی</span>
+        </div>
+
+        <div class="ads-item-image">
+          <img src="src/images/4.webp">
+        </div>
+
+      </div>
+    </a>
+
+    <a href="">
+      <div class="ads-item">
+
+        <div class="ads-item-info">
+          <h3>60متر نوساز یک خواب</h3>
+          <br><br>
+          <span>21000000000</span>
+          <br>
+          <span>آژانس املاک در جنت آباد جنوبی</span>
+        </div>
+
+        <div class="ads-item-image">
+          <img src="src/images/5.webp">
+        </div>
+
+      </div>
+    </a>
+
+    <a href="">
+      <div class="ads-item">
+
+        <div class="ads-item-info">
+          <h3>60متر نوساز یک خواب</h3>
+          <br><br>
+          <span>21000000000</span>
+          <br>
+          <span>آژانس املاک در جنت آباد جنوبی</span>
+        </div>
+
+        <div class="ads-item-image">
+          <img src="src/images/6.webp">
+        </div>
+
+      </div>
+    </a>
+
+    <a href="">
+      <div class="ads-item">
+
+        <div class="ads-item-info">
+          <h3>60متر نوساز یک خواب</h3>
+          <br><br>
+          <span>21000000000</span>
+          <br>
+          <span>آژانس املاک در جنت آباد جنوبی</span>
+        </div>
+
+        <div class="ads-item-image">
+          <img src="src/images/7.webp">
+        </div>
+
+      </div>
+    </a>
+
+    <a href="">
+      <div class="ads-item">
+
+        <div class="ads-item-info">
+          <h3>60متر نوساز یک خواب</h3>
+          <br><br>
+          <span>21000000000</span>
+          <br>
+          <span>آژانس املاک در جنت آباد جنوبی</span>
+        </div>
+
+        <div class="ads-item-image">
+          <img src="src/images/8.webp">
+        </div>
+
+      </div>
+    </a>
+
+    <a href="">
+      <div class="ads-item">
+
+        <div class="ads-item-info">
+          <h3>60متر نوساز یک خواب</h3>
+          <br><br>
+          <span>21000000000</span>
+          <br>
+          <span>آژانس املاک در جنت آباد جنوبی</span>
+        </div>
+
+        <div class="ads-item-image">
+          <img src="src/images/9.webp">
+        </div>
+
+      </div>
+    </a> -->
+  </main>
+
+  <section id="add-ads-item">
+
+    <div class="ads-hoder">
+      <form id="form-item">
+        <h1>درج آگهی املاک جدید</h1>
+
+        <a href="">
+          <i onclick="closeWindow()" class="fa fa-window-close float-left red-color"></i>
+        </a>
+        <br><br>
+
+        <div class="ads-fild">
+          <b>عنوان آگهی</b>
+          <br>
+          <input name="title" type="text" required>
+        </div>
+
+        <div class="ads-fild">
+          <b>آدرس تصویر</b>
+          <br>
+          <input name="image" type="url" required>
+        </div>
+
+        <div class="ads-fild">
+          <b>آژانس املاکی</b>
+          <br>
+          <input name="agency" type="text" required>
+        </div>
+
+
+
+        <div class="ads-fild">
+          <b>نوع آگهی</b>
+          <br>
+          <label for="buy">فروش مسکونی</label>
+          <input id="buy" type="radio" name="adsType" value="buy" checked>
+          &nbsp;
+          <label for="rent">رهن و اجاره</label>
+          <input id="rent" type="radio" name="adsType" value="rent">
+        </div>
+
+        <br>
+        <div class="ads-fild">
+          <b>نوع ملک</b>
+          <br>
+          <label for="apartment">آپارتمان</label>
+          <input id="apartment" type="radio" name="houseType" value="apartment" checked>
+          &nbsp;
+          <label for="house">خانه و ویلا</label>
+          <input id="house" type="radio" name="houseType" value="house">
+        </div>
+        <br>
+        <div class="ads-fild">
+          <b>تعین محل</b>
+          <select name="location" class="locations">
+            <option value="0">انتخاب کنید</option>
+           
+    
+          </select>
+        </div>
+
+        <div class="ads-fild">
+          <b>قیمت</b>
+          <br>
+          <input name="price" type="number">
+        </div>
+
+        <div class="ads-fild">
+          <b>متراژ</b>
+          <br>
+          <input name="area" type="number">
+        </div>
+
+        <div class="ads-fild">
+          <b>تعداد اتاق</b>
+          <br>
+          <input name="roomCount" type="number">
+        </div>
+
+        <div class="ads-fild">
+          <b>سال ساخت</b>
+          <br>
+          <input name="year" type="number">
+        </div>
+
+        <div class="ads-fild">
+          <b>طبقه</b>
+          <br>
+          <input name="floor" type="number">
+        </div>
+
+        
+
+        <div class="ads-fild">
+          <b>انباری</b>
+          <br>
+          <label for="warehouse0">دارد</label>
+          <input id="warehouse0" type="radio" name="warehouse" value="true" checked>
+          &nbsp;
+          <label for="warehouse1">ندارد</label>
+          <input id="warehouse1" type="radio" name="warehouse" value="false">
+        </div>
+
+        <br>
+
+        <div class="ads-fild">
+          <b>آسانسور</b>
+          <br>
+          <label for="elevator0">دارد</label>
+          <input id="elevator0" type="radio" name="elevator" value="true" checked>
+          &nbsp;
+          <label for="elevator1">ندارد</label>
+          <input id="elevator1" type="radio" name="elevator" value="false">
+        </div>
+
+        <br>
+
+        <div class="ads-fild">
+          <b>پارکینگ</b>
+          <br>
+          <label for="parking0">دارد</label>
+          <input id="parking0" type="radio" name="parking" value="true" checked>
+          &nbsp;
+          <label for="parking1">ندارد</label>
+          <input id="parking1" type="radio" name="parking" value="false">
+        </div>
+
+        <input onclick="creatNewAds()" class="btn btn-red float-left" type="button" value="درج آگهی">
+        <input onclick="closeWindow()" class="btn btn-white float-left" type="button" value="انصراف">
+        <br><br>
+      </form>
+    </div>
+
+
+
+  </section>
+
+  <a href="" id="a-template">
+    <div class="ads-item">
+
+      <div class="ads-item-info">
+        <h3>__TITLE__</h3>
+        <h4>متراژ</h4>
+        <span>__AREA__</span>
+        <br><br>
+        <span>__PRICE__</span>
+        <br>
+        <span>__AGENCY__</span>
+      </div>
+
+      <div class="ads-item-image">
+        <img src="__IMG__">
+      </div>
+
+    </div>
+  </a>
+
+  <script src="House.js"></script>
+  <script src="Househandler.js"></script>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
